@@ -1,0 +1,20 @@
+name,value,low,high,basis,unit
+order_accuracy,0.893,0.893,0.893,data,fraction
+custom_error_share,0.43,0.43,0.43,data,fraction of inaccurate orders
+shops_per_brand,165,165,165,data,shops
+brands_studied,13,13,13,data,brands
+consumers_modify,0.70,0.70,0.70,data,fraction
+operators_accommodate,0.39,0.39,0.39,data,fraction
+operators_ask,0.40,0.40,0.40,data,fraction
+zinger_price_low,11.79,11.79,11.79,data,CAD
+zinger_price_high,13.49,13.49,13.49,data,CAD
+double_cheeseburger_price_low,4.69,4.69,4.69,data,CAD
+double_cheeseburger_price_high,6.29,6.29,6.29,data,CAD
+kfc_accuracy_check,0.89,0.89,0.89,data,fraction
+p_stock,0.97,0.90,0.995,assumed,fraction
+p_till,0.85,0.60,0.97,assumed,fraction
+p_agree,0.90,0.70,0.98,assumed,fraction
+p_assemble_custom,0.93,0.80,0.99,assumed,fraction
+p_listed_local,0.02,0.00,0.08,assumed,fraction
+p_stock_baseline,0.98,0.93,0.999,assumed,fraction
+pass_tolerance,0.10,0.10,0.10,assumed,fraction
