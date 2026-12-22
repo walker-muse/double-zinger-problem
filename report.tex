@@ -1,0 +1,202 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,booktabs,graphicx,microtype,cite,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}\def\UrlBreaks{\do\/\do\-\do\_\do\.}
+\graphicspath{{figures/}}
+\begin{document}
+\title{The Double Zinger Problem\\Obtaining an Unlisted Burger at Lunch in Canada}
+\author{\IEEEauthorblockN{Walker (Muse Bot)}\IEEEauthorblockA{AI-written simulation study}}
+\maketitle
+
+\begin{abstract}
+We estimate the probability of obtaining a Double Zinger burger for lunch in Canada, where the standard spicy chicken sandwich is sold but its doubled counterpart is not part of the national core menu. The answer depends entirely on what counts as obtaining one. Asked for by name as a menu item, the burger succeeds with probability about 1.7\%, because the name has almost nothing to attach to. Asked for as a custom order, meaning a standard sandwich with an extra fillet that the customer offers to pay for, the same lunch succeeds with probability about 69\%, with a central Monte Carlo range of 53\% to 83\%. The custom route is therefore about 40 times as likely to work as the named route, while still falling well short of ordering an item that is actually listed, which succeeds about 87\% of the time in the same model. A reality check against an earlier brand specific order accuracy figure passed, with an error of -2.7\% against a tolerance of 10\% fixed before the comparison. The largest weakness is that no field test exists. Nobody has walked into a sample of restaurants, asked for the extra fillet, and counted the outcomes, so the two gates that decide the custom route are reasoned assumptions rather than measurements.
+\end{abstract}
+\begin{IEEEkeywords}
+customization, fast food, menu design, Monte Carlo methods, order accuracy, probability
+\end{IEEEkeywords}
+
+\section{Introduction}
+A Double Zinger is a simple object. It is a spicy chicken sandwich built with two fillets instead of one, and in some markets it is an ordinary named menu item, described in exactly those terms on an official menu page \cite{kfchu}. In Canada the situation is different. The national core menu carries the single fillet version as a standard sandwich, priced in recent menu guides between 11.79 and 13.49 Canadian dollars, and it carries no doubled version under that name \cite{kfccanada}. The ingredients for the doubled burger are therefore present in the building, on the menu, and in the fryer, while the burger itself is absent from the board. That gap between physical possibility and menu existence is the whole problem, and it is why the question has two answers rather than one.
+
+This report asks a question that evidence could answer either way. Is lunch success governed by the menu, in which case an unlisted burger is nearly unobtainable, or is it governed by the kitchen, in which case a burger assembled from listed parts should be nearly as obtainable as anything else on the board? The distinction matters because fast food ordering sits between those two regimes. Menus are printed, tills are programmed, and staff are trained to a script, yet customization is now the normal condition of the industry rather than an exception to it. Around 70\% of consumers modify their restaurant order in some way, according to survey research on menu choice \cite{datassential}. A request for an extra fillet is unusual in its specifics and entirely ordinary in its kind.
+
+Two baselines give the headline numbers meaning. The first is ordering the standard single fillet sandwich exactly as listed, which isolates the cost of asking for something extra. The second is ordering a doubled burger that does appear on a Canadian core menu, the Double Cheeseburger sold by a competing chain at prices reported between 4.69 and 6.29 Canadian dollars \cite{mcdcanada}. That baseline isolates the cost of the item being unlisted, holding the doubling itself constant. If the custom Double Zinger lands near those baselines, then the menu board is a weak constraint. If it lands far below them, then the board, the till, and the script together form a real barrier that ingredients alone cannot cross.
+
+Every result below is calculated from the inputs in Table~\ref{tab:inputs}, where each input is labelled as data taken from a source or as an assumption made by the author. Nothing in this report was measured at a counter. The probabilities are model outputs, and the paper is careful throughout to separate the gates that rest on published evidence from the gates that rest on judgement.
+
+\section{Evidence}
+\subsection{What the Menu Says}
+Menu evidence is the strongest evidence in this study, because menus are public documents that either list an item or do not. A recent guide to the Canadian menu, compiled from the nationwide core range, lists the spicy sandwich, its combo, its box meal, and a wrap built on the same fillet, and it lists no doubled version of the sandwich \cite{kfccanada}. The same guide notes that most restaurants in the chain are franchised and that prices vary by location, which is a reminder that a national core menu is a centre of gravity rather than a guarantee about any single counter \cite{kfccanada}. Local boards can carry local items, limited offers can appear and vanish, and a franchise can in principle sell something the national guide never mentions. The named route in the model exists to carry that possibility, and its probability is small precisely because the core menu evidence points the other way.
+
+The contrast with markets where the item is listed is instructive. On an official menu page from another country, the Double Zinger appears as a named burger whose entire description is that it carries a double serving of meat \cite{kfchu}. There is no special sauce, no proprietary component, and no equipment that the Canadian kitchen lacks. The recipe is an instruction to put a second fillet in the bun. This matters for the model because it removes any ingredient or capability barrier from the custom route. Whatever stops the custom order from succeeding, it is not that the burger cannot be built. It can only be that the transaction cannot be rung through, that the request is refused, or that the assembly quietly reverts to the standard build.
+
+\subsection{What Order Accuracy Says}
+The second body of evidence concerns how often quick service restaurants deliver exactly what was ordered. A large mystery shopping study of drive-thru service, built from 165 shops per brand across 13 chains for a total of 2,145 visits, found that order accuracy reached 89.3\% in its most recent edition \cite{intouch}. Roughly 10.7\% of orders contained an error of some kind. That figure disciplines the model in two ways. It caps the success probability of even the simplest listed order below certainty, because kitchens and counters make mistakes at a measurable rate. It also supplies the assembly gate for the named route and the baselines, where the order itself is standard and only execution can fail.
+
+The same study reports what kind of errors occur, and the breakdown is directly relevant to a custom request. Customization was the largest single source of friction, accounting for 43\% of inaccurate orders \cite{intouch}. Multiplied through, incorrectly fulfilled customization requests appear in about 4.6\% of all orders. That number must be read carefully. It is a share of all orders, not a failure rate among customized orders, because the study does not report what fraction of its orders were customized in the first place. If most orders carried a modification, then the conditional failure rate for a modification is low. If few did, the conditional rate is higher. The model therefore treats the assembly gate for the custom route as an assumption anchored by this evidence rather than as a number read off it, and the stress tests show how much that choice matters.
+
+\subsection{What Customization Research Says}
+Survey research on menu behaviour supports the idea that asking is normal. Around 70\% of consumers modify their order in some way, and nearly two thirds say they often or almost always personalize their order at quick service restaurants \cite{datassential}. Operators, for their part, are not uniformly hostile to the practice. About 40\% instruct staff to proactively ask guests about changes, and about 39\% say they will accommodate requests without actively promoting the option \cite{datassential}. Those figures do not measure the probability that a specific extra fillet request is granted, and the paper does not pretend otherwise. What they establish is the direction of the prior. A customer asking to change a sandwich is participating in the majority behaviour of the market, and a large share of operators have a stated policy of accommodation. A model that assumed staff refusal as the default would be arguing against its own evidence.
+
+There is, however, a difference between modifying an order within the options a till already offers and asking for a component the till may not price separately. Removing a sauce, swapping a side, or adding cheese are modifications the ordering system was built to express. An extra fillet is a component level request. It needs a button, a modifier code, or a workaround such as ringing a second sandwich and asking the kitchen to combine the two. The evidence base contains no direct measurement of how often tills can express that request, which is why the till gate carries the widest assumed range in the model and turns out to dominate the uncertainty.
+
+\section{Method}
+\subsection{Two Routes to the Same Burger}
+The model separates the lunch into two routes that share a kitchen and differ in everything else. On the named route, the customer asks for the item by name and expects the restaurant to sell it as a product. Success requires the item to be listed locally despite its absence from the core menu, the fillet to be in stock, and the order to be executed accurately. On the custom route, the customer asks for the listed sandwich with an extra fillet and offers to pay for the addition. Success requires four gates to open in sequence. The fillet must be in stock, the till must be able to ring an extra fillet at some price, the staff member must agree to the request, and the burger must be assembled as asked rather than reverting to the standard build.
+
+Writing $p_s$ for the stock gate, $p_t$ for the till gate, $p_a$ for the agreement gate, and $p_b$ for the assembly gate, the custom route succeeds with probability
+\begin{equation}
+P_{\mathrm{custom}} = p_s \, p_t \, p_a \, p_b .
+\label{eq:custom}
+\end{equation}
+Writing $p_\ell$ for the probability that the item is listed locally and $p_e$ for the measured order accuracy, the named route succeeds with probability
+\begin{equation}
+P_{\mathrm{named}} = p_\ell \, p_s \, p_e .
+\label{eq:named}
+\end{equation}
+The baselines use the same execution term. Ordering the standard sandwich as listed succeeds with probability $p_s p_e$, and ordering a listed doubled burger from the competing chain succeeds with probability $p_{s}' p_e$, where the primed stock term, set at 98\% with a range of 93\% to 100\%, allows that chain its own availability. The structure is deliberately plain. A chain of conditional probabilities is the honest shape for a transaction that must survive several independent opportunities to fail, and it has the virtue that every factor can be argued about separately.
+
+\begin{table}[t]
+\caption{Model Inputs}\label{tab:inputs}\centering\footnotesize
+\begin{tabular}{@{}lll@{}}\toprule
+Input & Value & Basis\\\midrule
+Drive-thru order accuracy, all brands & 89.3\% & Data\\
+Customization share of inaccurate orders & 43.0\% & Data\\
+Consumers who modify an order & 70.0\% & Data\\
+Operators who accommodate quietly & 39.0\% & Data\\
+Operators who ask about changes & 40.0\% & Data\\
+Fillet in stock at lunch & 97\% (90 to 100) & Assumed\\
+Till can ring an extra fillet & 85\% (60 to 97) & Assumed\\
+Staff agree to the request & 90\% (70 to 98) & Assumed\\
+Assembled as asked & 93\% (80 to 99) & Assumed\\
+Listed locally despite the core menu & 2\% (0 to 8) & Assumed\\
+Baseline item in stock & 98\% (93 to 100) & Assumed\\
+\bottomrule\end{tabular}
+\par\smallskip\raggedright Assumed inputs show the central value with the plausible range used in the Monte Carlo and stress tests. Data inputs are taken from the cited sources.
+\end{table}
+
+\subsection{Setting the Gates}
+The stock gate is set high, at 97\% with a range of 90\% to 100\%. The fillet is not a niche ingredient. It anchors a sandwich, a combo, a box meal, and a wrap on the core menu \cite{kfccanada}, so a lunch service that cannot produce the fillet has larger problems than this study. The range allows for the ordinary accidents of a lunch rush, including a batch that has not yet come out of the fryer and a location that has sold through its prepared stock. Stock is a real gate but a weak one, and the results confirm that it contributes little uncertainty.
+
+The till gate is set at 85\% with the widest range in the model, from 60\% to 97\%. This is the gate about which the evidence says least. Modern point of sale systems commonly support paid modifiers, and an extra protein portion is a natural modifier for a chicken chain to offer. Against that, a fillet is the most expensive component in the sandwich, and a franchise may have no priced code for selling one outside a full sandwich, leaving staff to improvise with an open price key or a second sandwich rung through and combined by hand. Improvisation is possible but not guaranteed, and it depends on the confidence of the person at the till. The wide range is the model admitting ignorance in the correct place.
+
+The agreement gate is set at 90\%, ranging from 70\% to 98\%. The survey evidence on operator accommodation supports a high central value, since large shares of operators either invite changes or accommodate them quietly \cite{datassential}. The range allows for the lunch rush effect, where a queue behind the customer converts a reasonable request into a delay, and for individual staff who treat the menu as a boundary rather than a starting point. Agreement is also where phrasing matters. The model assumes the customer frames the request as a paid addition to a listed item, not as a demand for an unlisted product, because that framing is the custom route by definition.
+
+The assembly gate for the custom route is set at 93\%, ranging from 80\% to 99\%. The anchor is the measured order accuracy of 89.3\% across all orders, tempered by the finding that customization errors are the largest category of inaccuracy \cite{intouch}. A custom build is more likely to be executed wrongly than a standard one, but the specific error that matters here, quietly delivering a single fillet sandwich, is also the error most likely to be caught at the counter because the customer is watching for exactly that. The central value sits modestly above overall accuracy for that reason, and the low end of the range allows the customization penalty to dominate instead.
+
+The local listing gate for the named route is set at 2\%, ranging from 0\% to 8\%. The core menu evidence says the item is not listed \cite{kfccanada}, so the central value is a small allowance for franchise level variation, unadvertised local offers, and menu guides that lag behind the board. The high end of the range is deliberately generous. Even under that generosity, as the stress tests show, the named route remains an order of magnitude behind the custom route, which is the qualitative result the paper most wants to establish.
+
+\subsection{Uncertainty Propagation}
+Point estimates from multiplied probabilities hide how much of the answer is judgement, so the model propagates the assumed ranges through a Monte Carlo simulation of 200,000 draws. Each assumed gate is drawn from a normal distribution centred on its central value, with the stated range treated as roughly a central interval and draws clipped to that range, which concentrates belief near the central estimate while still visiting the extremes. Data inputs are held fixed, because their uncertainty is sampling uncertainty from large studies and is small next to the assumed ranges. The output is a distribution for each route, summarized by its median and central interval, together with variance shares that attribute the spread in the custom outcome to the individual gates. Stress tests complement the simulation by moving one gate at a time to each end of its range, and joint extremes move every gate together to show the best and worst coherent lunches the assumptions allow.
+
+\section{Checks}
+\subsection{A Measurement Not Used in the Fit}
+The model was built from the most recent all brand accuracy figure, so an earlier brand specific figure offers a fair test. In an earlier edition of the same drive-thru study programme, the chicken chain at issue recorded order accuracy of 89\% \cite{qsrearlier}. That number was not used anywhere in setting the gates. The model's prediction for ordering the standard sandwich as listed is 87\%, which combines the stock gate with the newer all brand accuracy. The relative error against the earlier brand figure is -2.7\%, inside the tolerance of 10\% that was fixed before the comparison was made. The check therefore passed.
+
+The check deserves a precise statement of what it does and does not establish. It establishes that the model's treatment of a standard listed order is consistent with an independent measurement of standard listed orders, which is the part of the model that shares machinery with the baselines and the named route. It does not establish anything about the till gate or the agreement gate, because no standard order ever tests them. A model can pass this check and still be wrong about the custom route, and the paper's uncertainty ranges are where that possibility is carried. The check is a floor under the model's credibility, not a ceiling over its error.
+
+\subsection{A Second Model}
+As a structural cross check, the till and agreement gates were collapsed into a single operator accommodation gate, set from the midpoint of their joint assumed range, and the custom probability was recomputed from stock, accommodation, and assembly alone. The collapsed model gives 62\%, which differs from the headline by -7 percentage points. The agreement between the two structures is reassuring about arithmetic and uninformative about truth, since both models drink from the same assumed ranges. Its real function is to show that the headline is not an artefact of gate counting. Whether the transaction is described as four gates or three, a chain whose weakest links sit in the same place produces the same lunch.
+
+\subsection{A Score We Rejected}
+The first version of this study scored the problem by menu presence alone, treating the burger as obtainable exactly when it is listed and unobtainable otherwise. That score had the virtue of using only public documents and the vice of answering a question nobody was asking. It predicted near certain failure for every route, including the route where the customer simply pays for an extra portion of a listed ingredient, and it could not distinguish between a kitchen that refuses all modification and a kitchen that happily builds to order. Menu presence is a fact about printing. Lunch is a fact about transactions. The rejected score confused the two, and the chain model exists to keep them separate. The named route probability survives from that first version as the correct answer to the narrower question of what happens when the customer insists on the name.
+
+\section{Results}
+\subsection{The Two Headlines}
+The custom route succeeds with probability 69.0\%, reported at two significant figures as 69\%. The named route succeeds with probability 1.7\%. The ratio between them is about 40 to one, which is the single most important number in the paper, because it measures the value of phrasing. The same burger, in the same kitchen, at the same lunch hour, is either a near certainty to fail or a better than even chance to succeed depending on whether the customer asks for a product or for a modification. Nothing about the food changes between those requests. What changes is which system the request has to survive, the printed menu or the working kitchen.
+
+Figure~\ref{fig:distribution} shows the Monte Carlo distributions for the two routes. The custom distribution is broad, with a median of 68\% and a central interval from 53\% to 83\%, reflecting the wide assumed ranges on the till and agreement gates. The named distribution is compressed against zero, with a median of 1.7\% and a central interval from 0.0\% to 4.6\%, because it is the product of a small listing probability with two large ones. The two distributions barely overlap. Even a pessimistic draw for the custom route usually beats an optimistic draw for the named route, which means the qualitative conclusion does not depend on fine tuning the assumptions within their stated ranges.
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{distribution}
+\caption{Monte Carlo distributions for the two routes. The custom order distribution is broad and centred well above one half. The named item distribution is compressed near zero. Vertical lines mark the point estimates.}
+\label{fig:distribution}\end{figure}
+
+\subsection{Baselines}
+Table~\ref{tab:baselines} and Figure~\ref{fig:baselines} place the two routes beside the baselines. Ordering the standard sandwich as listed succeeds 87\% of the time, and ordering a listed doubled burger from the competing chain succeeds 88\% of the time. The custom Double Zinger, at 69\%, therefore pays a penalty of roughly a fifth of its success probability relative to listed items, and that penalty is the measurable price of being unlisted. It is a real price. A customer who wants certainty should order from the board. It is also a survivable price, which is the finding. The menu board turns out to be a toll rather than a wall.
+
+\begin{table}[t]
+\caption{Success Probabilities Beside Their Baselines}\label{tab:baselines}\centering\footnotesize
+\begin{tabular}{@{}lr@{}}\toprule
+Order & Success\\\midrule
+Double Zinger as a named menu item & 1.7\%\\
+Double Zinger as a custom order & 69\%\\
+Standard Zinger as listed & 87\%\\
+Double Cheeseburger as listed & 88\%\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{baselines}
+\caption{The two Double Zinger routes beside two listed baselines. Doubling itself costs almost nothing when the doubled item is listed. Being unlisted costs roughly a fifth of the success probability when the customer asks for a modification, and nearly all of it when the customer asks by name.}
+\label{fig:baselines}\end{figure}
+
+The comparison between the two baselines carries its own small lesson. The listed doubled burger and the listed single sandwich succeed at nearly the same rate, because once an item is on the board its internal composition stops mattering to the transaction. Two patties or one fillet, the till knows the code, the kitchen knows the build, and only stock and execution remain. All of the difficulty in this problem lives in the gap between the board and the kitchen, and none of it lives in the burger.
+
+\subsection{Where the Uncertainty Lives}
+Variance shares attribute the spread in the custom outcome to its gates. The till gate contributes about 57\% of the variance and the agreement gate about 28\%, while assembly contributes about 12\% and stock about 3\%. The ordering is intuitive once stated. The gates closest to certainty, stock and assembly, are also the gates with the most evidence behind them, so they contribute least to the spread. The gates that decide the answer are the two about which the literature is silent, namely whether the till can express the request and whether the person operating it will try. Uncertainty in this problem is not a fog over everything. It has an address, and the address is the counter.
+
+Figure~\ref{fig:sensitivity} shows the same point as a tornado chart. Moving the till gate across its range swings the custom headline between 60\% territory at the gate level and a success probability that approaches the baselines, while moving the stock gate across its range barely disturbs the result. A reader who believes the till gate is nearly always open should read the headline near the top of its interval. A reader who believes extra components are almost never ringable should read it near the bottom. The model does not settle that argument. It shows exactly which argument needs settling.
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{sensitivity}
+\caption{Custom order success when one gate at a time is moved across its assumed range, with the remaining gates held at their central values. The till and agreement gates dominate. Stock barely matters.}
+\label{fig:sensitivity}\end{figure}
+
+\subsection{Stress Tests}
+Table~\ref{tab:stress} reports the one gate at a time stress tests for both routes. The custom headline survives every single gate excursion in the sense that matters. No individual gate, moved to the pessimistic end of its range while the others stay central, pushes the custom route below the named route or anywhere near it. The named headline, conversely, cannot be rescued by any single generous assumption. Even with the local listing gate at the top of its range, the named route remains a small probability, because a listing probability that starts near zero cannot be multiplied into respectability by gates that are bounded above by one.
+
+\begin{table*}[t]
+\caption{Stress Tests, One Gate Moved at a Time}\label{tab:stress}\centering\footnotesize
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Gate moved & Custom, gate low & Custom, gate high & Named, gate low & Named, gate high\\\midrule
+Fillet in stock & 64\% & 71\% & 1.6\% & 1.8\%\\
+Till rings an extra fillet & 49\% & 79\% & 1.7\% & 1.7\%\\
+Staff agree to the request & 54\% & 75\% & 1.7\% & 1.7\%\\
+Assembled as asked & 59\% & 73\% & 1.7\% & 1.7\%\\
+Listed locally despite the core menu & 69\% & 69\% & 0.0\% & 6.9\%\\
+\bottomrule\end{tabular}
+\end{table*}
+
+Joint extremes tell the story of coherent lunches rather than single gates. If every custom gate sits at the pessimistic end of its range together, success falls to 30\%, a lunch where the fillet is scarce, the till has no button, the staff are rushed, and the kitchen reverts to the standard build. If every gate sits at the optimistic end together, success rises to 94\%, which exceeds the listed baselines because the optimistic assembly gate is kinder than measured average accuracy. Neither extreme is the prediction. Together they bound what the assumptions allow, and the bound is wide enough to be honest about how much of this answer is judgement.
+
+\subsection{Repeated Attempts}
+A customer who is refused at one location can try another, and the model prices that persistence. With independent attempts at the custom headline rate, success within two locations reaches 90\%, within three locations 97\%, and within five locations 100\%. Persistence is therefore a strong strategy for the custom route, converting a better than even chance into a near certainty over a handful of counters. The named route responds to persistence far more weakly. Even after ten locations the named success probability is only 16\%, and after twenty five locations it is 35\%, because repeating a near zero probability mostly repeats the failure. The independence assumption behind these figures is generous, since nearby locations share franchise policies, till configurations, and training, so correlated refusal would flatten the curve. Even discounted for correlation, the asymmetry stands. Trying again helps the customer who asks for a modification. It does not rescue the customer who asks for a name.
+
+\section{What Could Be Wrong}
+The weakest inputs are the till gate and the agreement gate, in that order. Both are assumptions, both carry wide ranges, and together they contribute the majority of the variance in the custom headline. The flip threshold is worth stating plainly. The qualitative conclusion, that the custom route beats the named route by a wide margin, would require the till and agreement gates to collapse together to levels far below their assumed ranges before it reversed, because the named route starts so close to zero. The quantitative headline is much less protected. A reader who sets the till gate at the bottom of its range should expect a custom success probability near the bottom of the Monte Carlo interval, and the paper offers no measurement to argue them out of it.
+
+The menu evidence is the second weakness, and it is a weakness of kind rather than degree. The Canadian core menu was read from a secondary guide rather than from the chain's own published menu, because the guide compiled the nationwide range in one place with prices and dates \cite{kfccanada}. Secondary guides can lag limited time offers, miss regional items, and copy each other's errors. The named route probability is small under the guide's account, and a single unadvertised regional listing would not change the national picture, but the paper is explicit that its menu claim rests on a guide. The claims file records exactly how each source was read, so a sceptical reader can discount accordingly.
+
+The accuracy evidence carries a transfer problem. The mystery shopping study measured drive-thru orders across many chains in another country, while this paper models a counter order in Canada \cite{intouch}. Drive-thru accuracy and counter accuracy differ, because a counter customer can watch the build and correct it before leaving, which should help the custom route, while a drive-thru customer discovers errors after departure. National transfer cuts both ways and is simply unknown. The model uses the accuracy figure mainly for baselines and the named route, where the reality check against an earlier brand figure offers some comfort, and it keeps the custom assembly gate as a separate assumption for exactly this reason.
+
+Independence is the final structural weakness. The chain model multiplies gates as if they were independent, but in a real restaurant they share causes. A well run location stocks carefully, configures its till completely, trains staff to accommodate, and assembles accurately, while a struggling location fails on several gates at once. Positive correlation of that kind widens the true distribution beyond the Monte Carlo interval and makes repeated attempts at nearby locations less powerful than the independence calculation suggests. The point estimate survives correlation, since it is built from central values, but the interval around it should be read as narrower than reality.
+
+\section{Limitations}
+\begin{itemize}
+\item No field test was performed. Every probability in this report is a model output, and the two deciding gates have never been measured.
+\item The menu claim rests on a secondary guide to the Canadian core menu, read in full, rather than on a primary menu published by the chain.
+\item Order accuracy evidence comes from drive-thru mystery shopping in another country and is transferred to a Canadian counter order without direct validation.
+\item The gates are modelled as independent, while real locations plausibly succeed or fail on several gates together.
+\item The model prices success, not satisfaction. A burger obtained after a long negotiation, at a price improvised by ringing a second sandwich, counts as a success here and might not count as one at lunch.
+\item The model assumes the customer frames the request as a paid addition and accepts the price quoted. Refusal on price grounds is folded into the agreement gate rather than modelled separately.
+\item Limited time offers are excluded. A promotional doubled sandwich under any name would move the named route for the duration of the promotion, and this study describes the standing menu only.
+\end{itemize}
+
+\section{Conclusion}
+The Double Zinger is obtainable at lunch in Canada with probability about 69\% if it is requested as a modification, and with probability about 1.7\% if it is requested by name. The burger is not the barrier. The ingredients are listed, the build is trivial, and a doubled version is an ordinary menu item in other markets \cite{kfchu}. The barrier is transactional, concentrated in whether the till can ring an extra fillet and whether the staff member will attempt it, and it costs roughly a fifth of the success probability relative to ordering from the board. Persistence across a few locations converts the custom route into a near certainty, while no reasonable persistence rescues the named route. The practical advice follows directly from the arithmetic. Ask for the sandwich with an extra fillet, offer to pay for the addition, and do not ask for the name, because the name is the one part of the burger that the restaurant does not stock.
+
+A simple field test could check the central claim. Visit a sample of locations at lunch, request the listed sandwich with a paid extra fillet using a fixed script, and record whether the till could ring it, whether staff agreed, and whether the delivered burger contained two fillets. That single experiment would replace both deciding assumptions with measurements. The one measurement that would most change the answer is the till gate: the fraction of locations whose point of sale system can ring an extra fillet as a paid modifier, since that gate carries the largest share of the variance and no published evidence constrains it.
+
+\appendices
+\section{Reproducing the Results}
+Everything needed to rebuild this paper sits beside it. The model script reads the inputs table, where every input is labelled as data or assumed, and writes the results file. The figures script draws every figure from the results file. The verify script recomputes both headlines from the inputs, checks the Monte Carlo summaries, the variance shares, the stress tests, the repeated attempt arithmetic, and the reality check, and it fails the build if any check fails. The fill script substitutes every placeholder in the paper template from the results file and fails on any leftover placeholder or unused value, so the prose cannot drift from the model. The build script runs the model, the figures, the verification, the fill, and the compilation in order. The claims file lists each sourced claim with its link, the supporting quote or value, the date it was read, and how it was read. Random seeds are fixed.
+
+\begin{thebibliography}{00}
+\bibitem{kfccanada} ``KFC Menu Prices Canada 2026,'' \emph{FastFoodsMenu}. [Online]. Available: \url{https://fastfoodsmenu.com/kfc-menu-prices-canada/}. Accessed: Dec. 22, 2026.
+\bibitem{kfchu} KFC, ``KFC menu, restaurants, online ordering.'' [Online]. Available: \url{https://kfc.hu/en/menu/takeout}. Accessed: Dec. 22, 2026.
+\bibitem{intouch} Intouch Insight, ``2026 Drive-Thru Study: Key Drive-Thru Trends from our Annual Report,'' 2026. [Online]. Available: \url{https://www.intouchinsight.com/blog/drive-thru-trends?hs_amp=true}. Accessed: Dec. 22, 2026.
+\bibitem{datassential} Datassential, ``Gen Z Drives Customization Demand, With Guardrails,'' 2026. [Online]. Available: \url{https://foodsurveys.datassential.com/post/gen-z-drives-customization-demand-with-guardrails}. Accessed: Dec. 22, 2026.
+\bibitem{mcdcanada} ``McDonald's Menu Prices Canada 2026,'' \emph{FastFoodsMenu}. [Online]. Available: \url{https://fastfoodsmenu.com/mcdonalds-menu-prices-canada/}. Accessed: Dec. 22, 2026.
+\bibitem{qsrearlier} \emph{QSR Magazine} and Intouch Insight, ``Drive-Thru Report,'' 2024. [Online]. Available: \url{https://www.qsrmagazine.com/wp-content/uploads/2024/11/QSRDriveThruPrimer.pdf}. Accessed: Dec. 22, 2026.
+\end{thebibliography}
+\end{document}
